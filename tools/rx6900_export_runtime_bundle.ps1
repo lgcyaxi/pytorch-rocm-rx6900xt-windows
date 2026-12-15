@@ -24,7 +24,7 @@ if (-not (Test-Path -LiteralPath $Template)) {
 
 New-Item -ItemType Directory -Force -Path $Dependencies | Out-Null
 
-$torchWheel = Get-ChildItem -LiteralPath $WheelOutput -Filter "torch-2.15.0a0+rocm7.13.0-cp312-cp312-win_amd64.whl" -ErrorAction SilentlyContinue |
+$torchWheel = Get-ChildItem -LiteralPath $WheelOutput -Filter "torch-2.17.0a0+rocm7.13.0-cp312-cp312-win_amd64.whl" -ErrorAction SilentlyContinue |
     Select-Object -First 1
 if (-not $torchWheel) {
     $torchWheel = Get-ChildItem -LiteralPath $WheelOutput -Filter "torch-*.whl" -ErrorAction SilentlyContinue |
@@ -39,7 +39,7 @@ if (-not $torchWheel) {
 Copy-Item -LiteralPath $torchWheel.FullName -Destination (Join-Path $Dependencies $torchWheel.Name) -Force
 Write-Host "Copied $($torchWheel.Name)"
 
-$visionWheel = Get-ChildItem -LiteralPath $WheelOutput -Filter "torchvision-0.30.0a0+rocm7.13.0-cp312-cp312-win_amd64.whl" -ErrorAction SilentlyContinue |
+$visionWheel = Get-ChildItem -LiteralPath $WheelOutput -Filter "torchvision-0.30.0a0+rocm7.13.0-py3-none-win_amd64.whl" -ErrorAction SilentlyContinue |
     Select-Object -First 1
 if (-not $visionWheel) {
     $visionWheel = Get-ChildItem -LiteralPath $WheelOutput -Filter "torchvision-*.whl" -ErrorAction SilentlyContinue |
